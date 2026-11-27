@@ -198,7 +198,9 @@ rules. The tests in `test/engine.test.mjs` encode the points they agree on.
 ## Known limits
 
 - Readings come only from the dictionary. Rappers bend vowels further ("orange" /
-  "door hinge") than any listed pronunciation, and those bends are missed.
+  "door hinge") than any listed pronunciation, and those bends are missed. In MCFlow, 5.4%
+  of stressed syllables are performed with a vowel other than the reading chosen
+  (`npm run bends`).
 - One accent for everyone: General American, with cot/caught and marry/merry merged.
   Rappers who keep "caught" apart (much of New York) get rhymes they wouldn't make. The
   dictionary is half-merged itself ("caught" /ɑ/, "taught" /ɔ/), so a cot/caught split
@@ -249,3 +251,14 @@ npm test
   before) and 66% of MCFlow's (47% before). It finds 72.5% of all of MCFlow's line-end
   rhymes, as before (72.6%), and of the line-end pairs it links, 87% are ones MCFlow marks
   (84% before).
+- `test/bends.mjs` (`npm run bends`): where rappers bend words away from the dictionary.
+  MCFlow's IPA was corrected by ear to each rapper's delivery; its vowel symbols are mapped
+  to the dictionary's by majority (94% of stressed syllables follow it, 98% with the
+  engine's merges), then compared with the readings the engine chose. 5.4% of stressed
+  syllables are bent (1,954 of 36,343); 38% of those match another dictionary reading
+  ("and" as /ænd/, "get" as /ɡɪt/), the rest are beyond the dictionary ("sure" as
+  /ʃɔɹ/, "nothing" as /nɑθɪŋ/, and errors such as "mic" /mɪk/). A bend sits on 22% of the
+  rhyme pairs MCFlow marks and the engine misses, against 3.5% of those it finds. Reading
+  the performance would give one vowel to 1,227 of the 8,062 missed pairs (15%); most of
+  the rest share a vowel in the dictionary already and are kept in two groups (3,478) or
+  involve a syllable not compared on its own (1,537).
