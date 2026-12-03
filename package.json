@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "score": "node test/score.mjs"
+    "score": "node test/score.mjs",
+    "bends": "node test/bends.mjs"
   },
   "devDependencies": {
     "cmu-pronouncing-dictionary": "3.0.0"
